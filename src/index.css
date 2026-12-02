@@ -1849,3 +1849,40 @@ body{background:linear-gradient(180deg,#fff8f2 0%,#fdf1f6 60%,#f6f0fb 100%) fixe
  .app .stats{grid-template-columns:1fr}
 }
 .hero-img{object-position:88% 50%;width:52%}.va-fab{background:linear-gradient(90deg,#3d1470,#5a1fa3)!important}
+
+/* ===== Setup form redesign ===== */
+.app .setup{position:relative;overflow:hidden;border-radius:26px;background:#fff;border:1px solid #f0e6f6;padding:24px 28px 26px;box-shadow:0 18px 40px -26px rgba(74,26,130,.45)}
+.setup-wave{position:absolute;right:0;bottom:0;width:48%;height:120px;pointer-events:none}
+.setup>*:not(.setup-wave){position:relative}
+.setup-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+.setup-ico{flex:none;width:40px;height:40px;color:#4a1a82;margin-top:4px}.setup-ico svg{width:100%;height:100%}
+.app .setup .lede{font:700 clamp(22px,2.3vw,30px)/1.15 "Poppins","Inter",sans-serif;color:#3d1470;letter-spacing:-.4px;margin:0}
+.app .setup .desc{margin:6px 0 0;max-width:46ch;color:#4b4352}
+.setup-art{margin-left:auto;width:120px;height:90px;flex:none}
+.app .setup .grid{gap:14px 16px}
+.app .field{border-radius:16px;padding:12px 16px 14px}
+.field.f-pu{background:#f5effd}.field.f-or{background:#fff1e4}
+.app .field label{display:flex;align-items:center;gap:8px;color:#2b1d3b;font-size:13px}
+.fico{display:inline-grid;place-items:center;width:18px;height:18px;color:#6d28d9}.field.f-or .fico{color:#ea6a0c}.fico svg{width:18px;height:18px}
+.app .field input,.app .field select{background:#fff;border:1px solid #ece3f5;border-radius:12px;padding:11px 14px}
+.app .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a1a82' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px;padding-right:38px}
+.app .stepper{background:#fff;border:0;border-radius:14px;justify-content:center;gap:10px;padding:8px 10px}
+.app .stepper .lbl{margin:0 auto 0 0;font-size:11px}
+.app .stepper .val{font-family:"Poppins";font-size:18px;margin-left:auto}
+.app .stepper button{border:0;border-radius:50%;width:30px;height:30px;background:#f1e8fb;color:#5b21b6;font-weight:700}
+.app .stepper button:hover{background:#6d28d9;color:#fff}
+.app .chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #e6dcf0;color:#2b1d3b;font-weight:500}
+.app .chip svg{width:14px;height:14px}
+.app .chip.on{background:linear-gradient(90deg,#4a1a82,#6d28d9);border-color:transparent;color:#fff}
+.app .chip.on.warn{background:linear-gradient(90deg,#c2410c,#ea580c)}
+.app .segmented{background:#fff;border-radius:999px;padding:3px;display:inline-flex;border:0}
+.app .segmented button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:transparent;padding:7px 16px;font:500 13px "Inter";cursor:pointer;color:#4b4352}
+.app .segmented button svg{width:14px;height:14px}
+.app .segmented button.on{background:linear-gradient(90deg,#4a1a82,#6d28d9);color:#fff}
+.app .cta{margin-top:22px}
+.app .cta .btn{border-radius:999px;padding:13px 26px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.app .cta .btn svg{width:18px;height:18px}
+.app .cta .btn-primary{background:linear-gradient(90deg,var(--or),var(--or2));border:0;box-shadow:0 12px 22px -12px rgba(255,122,26,.95)}
+.app .cta .btn-ghost{background:#fff;border:1px solid #e3d6f0;color:#3d1470;padding:12px 30px}
+.cta-note{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#4b4352}.cta-note svg{width:16px;height:16px;color:#6d28d9}
+@media(max-width:700px){.setup-art{display:none}.app .setup{padding:18px 14px}.setup-wave{display:none}}

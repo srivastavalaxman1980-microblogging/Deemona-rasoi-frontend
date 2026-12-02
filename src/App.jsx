@@ -229,7 +229,7 @@ export default function App() {
         </div>
       )}
 
-      {plan && phase === "planner" && tab === "planner" && <Hero setTab={setTab} />}
+      {tab === "planner" && <Hero setTab={setTab} />}
 
       {tab === "pantry" && household ? (
         <PantryPanel household={household} />
