@@ -15,11 +15,11 @@ function openRecipe(mealId) {
   window.open(`?recipe=${encodeURIComponent(mealId)}`, "_blank", "noopener");
 }
 
-function Meal({ meal, showDivider, busy, onSwap, t }) {
+function Meal({ meal, showDivider, busy, onSwap, t, dim }) {
   return (
     <>
       {showDivider && <div className="mdiv" />}
-      <div className="meal">
+      <div className={"meal" + (dim ? " dim" : "")}>
         <DishImage dishName={meal.dish} className="meal-thumb" />
         <div className="mtype">{t("meal." + meal.mealType) || MEAL_LABELS[meal.mealType] || meal.mealType}</div>
         <div className="mname">
@@ -63,7 +63,7 @@ function Meal({ meal, showDivider, busy, onSwap, t }) {
   );
 }
 
-export default function WeekGrid({ plan, swappingId, onSwap }) {
+export default function WeekGrid({ plan, swappingId, onSwap, query = "" }) {
   const { t, langObj } = useLang();
 
   const dateFor = (dayIndex) => {
@@ -118,6 +118,7 @@ export default function WeekGrid({ plan, swappingId, onSwap }) {
                   busy={swappingId === meal.id}
                   onSwap={onSwap}
                   t={t}
+                  dim={!!query.trim() && !meal.dish.toLowerCase().includes(query.trim().toLowerCase())}
                 />
               ))}
             </div>

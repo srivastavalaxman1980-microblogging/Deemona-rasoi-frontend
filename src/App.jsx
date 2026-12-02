@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { api, clearToken, getToken } from "./api/client.js";
 import { computeStats } from "./lib/nutrition.js";
-import Header from "./components/Header.jsx";
 import SetupForm from "./components/SetupForm.jsx";
 import SummaryBar from "./components/SummaryBar.jsx";
 import StatsRow from "./components/StatsRow.jsx";
@@ -18,6 +17,7 @@ import SmartShopping from "./components/SmartShopping.jsx";
 import KnowledgeExplorer from "./components/KnowledgeExplorer.jsx";
 import LegalPage, { LegalLinks } from "./components/LegalPage.jsx";
 import { getLegalSlug } from "./legal/config.js";
+import { Sidebar, TopBar, Hero } from "./components/Shell.jsx";
 import { ResetPasswordPage, VerifyEmailPage } from "./components/AuthLinkPages.jsx";
 
 export default function App() {
@@ -48,6 +48,7 @@ export default function App() {
   const [phase, setPhase] = useState("setup");
   const [lastOpts, setLastOpts] = useState({ occasion: "Regular week", span: "week" });
   const [tab, setTab] = useState("planner");
+  const [query, setQuery] = useState("");
 
   const [genBusy, setGenBusy] = useState(false);
   const [groceryBusy, setGroceryBusy] = useState(false);
@@ -216,8 +217,10 @@ export default function App() {
   const showSetup = phase === "setup" || !plan;
 
   return (
-    <div className="wrap">
-      <Header user={user} onLogout={handleLogout} />
+    <div className="app">
+      <Sidebar tab={tab} setTab={setTab} enabled={!!household} />
+      <div className="app-main">
+      <TopBar user={user} onLogout={handleLogout} query={query} setQuery={setQuery} />
 
       {apiUp === false && (
         <div className="banner">
@@ -226,22 +229,7 @@ export default function App() {
         </div>
       )}
 
-      {household && (
-        <div className="nav">
-          {[
-            ["planner", t("nav.planner")],
-            ["cook", t("nav.cook")],
-            ["family", t("nav.family")],
-            ["shopping", t("nav.shopping")],
-            ["pantry", t("nav.pantry")],
-            ["explore", t("nav.explore")],
-          ].map(([id, label]) => (
-            <button key={id} className={tab === id ? "on" : ""} onClick={() => setTab(id)}>
-              {label}
-            </button>
-          ))}
-        </div>
-      )}
+      {plan && phase === "planner" && tab === "planner" && <Hero setTab={setTab} />}
 
       {tab === "pantry" && household ? (
         <PantryPanel household={household} />
@@ -284,7 +272,7 @@ export default function App() {
 
               <StatsRow stats={stats} grocery={grocery} spanLabel={plan.span} />
 
-              <WeekGrid plan={plan} swappingId={swappingId} onSwap={handleSwap} />
+              <WeekGrid plan={plan} swappingId={swappingId} onSwap={handleSwap} query={query} />
 
               <GroceryList
                 plan={plan}
@@ -310,6 +298,7 @@ export default function App() {
 
       <VoiceAssistant householdId={household?.id} planId={plan?.id} />
       <div className="foot app-legal"><LegalLinks /></div>
+      </div>
     </div>
   );
 }
