@@ -1,20 +1,9 @@
 import { useEffect, useState } from "react";
 import { api, setToken } from "../api/client.js";
+import AuthShell from "./AuthShell.jsx";
 
 function Shell({ title, children }) {
-  return (
-    <div className="auth-wrap">
-      <div className="auth-card card">
-        <div className="auth-brand">
-          <div>
-            <div className="disp auth-name">Deemona&nbsp;Rasoi</div>
-          </div>
-        </div>
-        <h2 className="disp auth-title">{title}</h2>
-        {children}
-      </div>
-    </div>
-  );
+  return <AuthShell title={title}>{children}</AuthShell>;
 }
 
 function goHome() {
@@ -52,8 +41,8 @@ export function VerifyEmailPage({ token }) {
       {state === "ok" && <p>Email verified. Taking you to Rasoi…</p>}
       {state === "error" && (
         <>
-          <div className="err"><span>⚠️</span><span>{error}</span></div>
-          <button className="btn btn-primary auth-submit" onClick={goHome}>Back to sign in</button>
+          <div className="lp-error"><span>⚠️</span><span>{error}</span></div>
+          <button className="lp-submit" onClick={goHome}>Back to sign in</button>
         </>
       )}
     </Shell>
@@ -92,33 +81,27 @@ export function ResetPasswordPage({ token }) {
     return (
       <Shell title="Password updated">
         <p>Your password has been changed. You can now sign in.</p>
-        <button className="btn btn-primary auth-submit" onClick={goHome}>Go to sign in</button>
+        <button className="lp-submit" onClick={goHome}>Go to sign in</button>
       </Shell>
     );
   }
 
   return (
     <Shell title="Choose a new password">
-      <div className="auth-fields">
-        <div className="field">
-          <label>New password</label>
-          <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" />
+      <div className="lp-fields">
+        <div className="lp-input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 018 0v2.5" /></svg>
+          <input type="password" placeholder="New password" aria-label="New password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" />
         </div>
-        <div className="field">
-          <label>Confirm password</label>
-          <input
-            type="password"
-            value={pw2}
-            onChange={(e) => setPw2(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && submit()}
-            autoComplete="new-password"
-          />
+        <div className="lp-input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 018 0v2.5" /></svg>
+          <input type="password" placeholder="Confirm password" aria-label="Confirm password" value={pw2} onChange={(e) => setPw2(e.target.value)} onKeyDown={(e) => e.key === "Enter" && submit()} autoComplete="new-password" />
         </div>
       </div>
       {error && (
-        <div className="err" style={{ marginTop: 14 }}><span>⚠️</span><span>{error}</span></div>
+        <div className="lp-error"><span>⚠️</span><span>{error}</span></div>
       )}
-      <button className="btn btn-primary auth-submit" onClick={submit} disabled={busy}>
+      <button className="lp-submit" onClick={submit} disabled={busy}>
         {busy ? <span className="spin" /> : "Update password"}
       </button>
     </Shell>

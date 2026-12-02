@@ -113,6 +113,31 @@ export const api = {
   getRecipe: (mealId, lang) =>
     request(`/api/meals/${mealId}/recipe${lang ? `?lang=${encodeURIComponent(lang)}` : ""}`),
 
+  // ---- family health ----
+  listMembers: (hid) => request(`/api/households/${hid}/members`),
+  createMember: (hid, body) =>
+    request(`/api/households/${hid}/members`, { method: "POST", body: JSON.stringify(body) }),
+  updateMember: (id, body) =>
+    request(`/api/members/${id}`, { method: "PUT", body: JSON.stringify(body) }),
+  deleteMember: (id) => request(`/api/members/${id}`, { method: "DELETE" }),
+  listReadings: (id) => request(`/api/members/${id}/readings`),
+  addReading: (id, body) =>
+    request(`/api/members/${id}/readings`, { method: "POST", body: JSON.stringify(body) }),
+  deleteReading: (id) => request(`/api/readings/${id}`, { method: "DELETE" }),
+
+  // ---- cook now / smart shopping / knowledge ----
+  quickMeal: (hid, body) =>
+    request(`/api/households/${hid}/quick-meal`, { method: "POST", body: JSON.stringify(body) }),
+  smartShopping: (hid, planId, lang) =>
+    request(
+      `/api/households/${hid}/smart-shopping?lang=${encodeURIComponent(lang || "English")}` +
+        (planId ? `&planId=${planId}` : "")
+    ),
+  kgStats: () => request("/api/knowledge/stats"),
+  kgDishes: (params) => request("/api/knowledge/dishes?" + new URLSearchParams(params).toString()),
+  kgSubstitutes: (ingredient) =>
+    request(`/api/knowledge/substitutes?ingredient=${encodeURIComponent(ingredient)}`),
+
   assistant: (body) =>
     request("/api/assistant", { method: "POST", body: JSON.stringify(body) }),
 };

@@ -8,7 +8,7 @@ export default function PantryPanel({ household }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [form, setForm] = useState({ item: "", quantity: "", category: "Vegetables" });
+  const [form, setForm] = useState({ item: "", quantity: "", category: "Vegetables", expiryDate: "" });
   const [adding, setAdding] = useState(false);
 
   useEffect(() => {
@@ -38,9 +38,10 @@ export default function PantryPanel({ household }) {
         item: name,
         quantity: form.quantity.trim(),
         category: form.category,
+        ...(form.expiryDate ? { expiryDate: form.expiryDate } : {}),
       });
       setItems((prev) => [...prev, created]);
-      setForm({ item: "", quantity: "", category: form.category });
+      setForm({ item: "", quantity: "", category: form.category, expiryDate: "" });
     } catch (e) {
       setError(e.message);
     } finally {
@@ -99,6 +100,13 @@ export default function PantryPanel({ household }) {
               <option key={c}>{c}</option>
             ))}
           </select>
+          <input
+            type="date"
+            value={form.expiryDate}
+            onChange={(e) => setForm((p) => ({ ...p, expiryDate: e.target.value }))}
+            aria-label="Expiry date (optional)"
+            title="Expiry date (optional)"
+          />
           <button className="btn btn-primary" onClick={add} disabled={adding || !form.item.trim()}>
             {adding ? <span className="spin" /> : t("pantry.add")}
           </button>
@@ -134,6 +142,9 @@ export default function PantryPanel({ household }) {
                   <div key={x.id} className="gitem pantry-item">
                     <span>
                       {x.item} <span className="q">{x.quantity}</span>
+                      {x.expiryDate && (
+                        <span className="q"> · exp {new Date(x.expiryDate).toLocaleDateString(undefined, { day: "numeric", month: "short" })}</span>
+                      )}
                     </span>
                     <button
                       className="pantry-del"

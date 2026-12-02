@@ -8,7 +8,7 @@ export const LEGAL = {
   email: import.meta.env.VITE_CONTACT_EMAIL || "abhishek240575@gmail.com",
   officer: "Abhishek",
   officerTitle: "Grievance Officer & Data Protection Contact",
-  updated: "27 October 2026",
+  updated: "6 November 2026",
 };
 
 export const LEGAL_LINKS = [

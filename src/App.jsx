@@ -12,6 +12,10 @@ import RecipeView from "./components/RecipeView.jsx";
 import VoiceAssistant from "./components/VoiceAssistant.jsx";
 import AuthPage from "./components/AuthPage.jsx";
 import { useLang } from "./lib/i18n.jsx";
+import CookNow from "./components/CookNow.jsx";
+import FamilyHealth from "./components/FamilyHealth.jsx";
+import SmartShopping from "./components/SmartShopping.jsx";
+import KnowledgeExplorer from "./components/KnowledgeExplorer.jsx";
 import LegalPage, { LegalLinks } from "./components/LegalPage.jsx";
 import { getLegalSlug } from "./legal/config.js";
 import { ResetPasswordPage, VerifyEmailPage } from "./components/AuthLinkPages.jsx";
@@ -224,17 +228,31 @@ export default function App() {
 
       {household && (
         <div className="nav">
-          <button className={tab === "planner" ? "on" : ""} onClick={() => setTab("planner")}>
-            {t("nav.planner")}
-          </button>
-          <button className={tab === "pantry" ? "on" : ""} onClick={() => setTab("pantry")}>
-            {t("nav.pantry")}
-          </button>
+          {[
+            ["planner", t("nav.planner")],
+            ["cook", t("nav.cook")],
+            ["family", t("nav.family")],
+            ["shopping", t("nav.shopping")],
+            ["pantry", t("nav.pantry")],
+            ["explore", t("nav.explore")],
+          ].map(([id, label]) => (
+            <button key={id} className={tab === id ? "on" : ""} onClick={() => setTab(id)}>
+              {label}
+            </button>
+          ))}
         </div>
       )}
 
       {tab === "pantry" && household ? (
         <PantryPanel household={household} />
+      ) : tab === "cook" && household ? (
+        <CookNow household={household} />
+      ) : tab === "family" && household ? (
+        <FamilyHealth household={household} />
+      ) : tab === "shopping" && household ? (
+        <SmartShopping household={household} plan={plan} />
+      ) : tab === "explore" && household ? (
+        <KnowledgeExplorer />
       ) : (
         <>
           {showSetup && (

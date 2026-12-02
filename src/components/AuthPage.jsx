@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { api, setToken } from "../api/client.js";
-import { LANGUAGES, useLang } from "../lib/i18n.jsx";
-import { LegalLinks } from "./LegalPage.jsx";
+import { useLang } from "../lib/i18n.jsx";
+import AuthShell from "./AuthShell.jsx";
 import { legalHref } from "../legal/config.js";
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || "";
 
 export default function AuthPage({ onAuth }) {
-  const { t, lang, setLang } = useLang();
+  const { t } = useLang();
+  const [showPw, setShowPw] = useState(false);
   const [mode, setMode] = useState("login");
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [busy, setBusy] = useState(false);
@@ -103,7 +104,7 @@ export default function AuthPage({ onAuth }) {
           gid.renderButton(googleBtnRef.current, {
             theme: "outline",
             size: "large",
-            width: 360,
+            width: 400,
             text: "continue_with",
             shape: "pill",
           });
@@ -116,114 +117,124 @@ export default function AuthPage({ onAuth }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const title =
+    mode === "signup" ? t("auth.signupTitle") : mode === "forgot" ? "Reset your password" : t("auth.loginTitle");
+
   return (
-    <div className="auth-wrap">
-      <div className="auth-lang">
-        <select value={lang} onChange={(e) => setLang(e.target.value)} aria-label={t("lang.label")}>
-          {LANGUAGES.map((l) => (
-            <option key={l.code} value={l.code}>
-              {l.native}
-            </option>
-          ))}
-        </select>
+    <AuthShell title={title}>
+      {mode === "forgot" && (
+        <p className="lp-hint">Enter your account email and we'll send you a link to set a new password.</p>
+      )}
+
+      {GOOGLE_CLIENT_ID && mode !== "forgot" && (
+        <>
+          <div className="google-wrap" ref={googleBtnRef} />
+          <div className="lp-or"><span>or</span></div>
+        </>
+      )}
+
+      <div className="lp-fields">
+        {mode === "signup" && (
+          <div className="lp-input">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.800" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c0-4.200 3.600-7 8-7s8 2.800 8 7" />
+            </svg>
+            <input type="text" value={form.name} placeholder={t("auth.name")} aria-label={t("auth.name")}
+              onChange={(e) => set("name", e.target.value)} onKeyDown={onKeyDown} autoComplete="name" />
+          </div>
+        )}
+        <div className="lp-input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.800" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <rect x="3" y="5" width="18" height="14" rx="2.500" />
+            <path d="M3.500 7.500l8.500 6 8.500-6" />
+          </svg>
+          <input type="email" value={form.email} placeholder={t("auth.email")} aria-label={t("auth.email")}
+            onChange={(e) => set("email", e.target.value)} onKeyDown={onKeyDown} autoComplete="email" />
+        </div>
+        {mode !== "forgot" && (
+          <div>
+            <div className="lp-input">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.800" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <rect x="4.500" y="10.500" width="15" height="10" rx="2.500" />
+                <path d="M8 10.500V8a4 4 0 018 0v2.500" />
+              </svg>
+              <input type={showPw ? "text" : "password"} value={form.password} placeholder={t("auth.password")} aria-label={t("auth.password")}
+                onChange={(e) => set("password", e.target.value)} onKeyDown={onKeyDown}
+                autoComplete={mode === "signup" ? "new-password" : "current-password"} />
+              <button type="button" className="lp-eye" onClick={() => setShowPw((v) => !v)}
+                aria-label={showPw ? "Hide password" : "Show password"}>
+                {showPw ? (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.800" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.800" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M3 3l18 18M10.600 5.100A10 10 0 0112 5c6.500 0 10 7 10 7a17 17 0 01-3.200 4.100M6.600 6.600C3.700 8.500 2 12 2 12s3.500 7 10 7c1.600 0 3-.4 4.300-1M9.900 9.900a3 3 0 004.200 4.200" />
+                  </svg>
+                )}
+              </button>
+            </div>
+            {mode === "signup" && <div className="lp-hint">At least 8 characters, with a letter and a number.</div>}
+          </div>
+        )}
       </div>
 
-      <div className="auth-card card">
-        <div className="auth-brand">
-          <div className="logo" aria-hidden>
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M4 9a8 8 0 0116 0" stroke="#E39B2C" strokeWidth="2" strokeLinecap="round" />
-              <path d="M2 9h20M6 9v9a2 2 0 002 2h8a2 2 0 002-2V9" stroke="#163d2c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-          <div>
-            <div className="disp auth-name">Deemona&nbsp;Rasoi</div>
-            <div className="auth-sub">{t("auth.subtitle")}</div>
-          </div>
-        </div>
-
-        <h2 className="disp auth-title">
-          {mode === "signup" ? t("auth.signupTitle") : mode === "forgot" ? "Reset your password" : t("auth.loginTitle")}
-        </h2>
-
-        {mode === "forgot" && (
-          <p className="auth-hint">Enter your account email and we'll send you a link to set a new password.</p>
-        )}
-
-        {GOOGLE_CLIENT_ID && mode !== "forgot" && (
-          <>
-            <div className="google-wrap" ref={googleBtnRef} />
-            <div className="auth-or"><span>or</span></div>
-          </>
-        )}
-
-        <div className="auth-fields">
-          {mode === "signup" && (
-            <div className="field">
-              <label>{t("auth.name")}</label>
-              <input type="text" value={form.name} onChange={(e) => set("name", e.target.value)} onKeyDown={onKeyDown} autoComplete="name" />
-            </div>
-          )}
-          <div className="field">
-            <label>{t("auth.email")}</label>
-            <input type="email" value={form.email} onChange={(e) => set("email", e.target.value)} onKeyDown={onKeyDown} autoComplete="email" />
-          </div>
-          {mode !== "forgot" && (
-          <div className="field">
-            <label>{t("auth.password")}</label>
-            <input type="password" value={form.password} onChange={(e) => set("password", e.target.value)} onKeyDown={onKeyDown} autoComplete={mode === "signup" ? "new-password" : "current-password"} />
-            {mode === "signup" && <div className="auth-hint">At least 8 characters, with a letter and a number.</div>}
-          </div>
-          )}
-        </div>
-
-        {notice && <div className="auth-notice">{notice}</div>}
-
-        {error && (
-          <div className="err" style={{ marginTop: 14 }}>
-            <span>⚠️</span>
-            <span>{error}</span>
-          </div>
-        )}
-
-        <button className="btn btn-primary auth-submit" onClick={submit} disabled={busy}>
-          {busy ? <span className="spin" /> : mode === "signup" ? t("auth.signupBtn") : mode === "forgot" ? "Send reset link" : t("auth.loginBtn")}
-        </button>
-
-        {mode === "login" && (
-          <button className="auth-toggle" onClick={() => { setError(""); setNotice(""); setMode("forgot"); }}>
+      {mode === "login" && (
+        <div className="lp-forgot">
+          <button type="button" onClick={() => { setError(""); setNotice(""); setMode("forgot"); }}>
             Forgot password?
           </button>
-        )}
-        {needsVerify && mode === "login" && (
-          <button className="auth-toggle" onClick={resend} disabled={busy}>
-            Resend verification email
-          </button>
-        )}
+        </div>
+      )}
 
-        <p className="auth-consent">
-          By continuing you agree to our{" "}
-          <a href={legalHref("terms")} target="_blank" rel="noreferrer">Terms</a> and{" "}
-          <a href={legalHref("privacy")} target="_blank" rel="noreferrer">Privacy Policy</a>.
-        </p>
+      {notice && <div className="lp-notice">{notice}</div>}
+      {error && (
+        <div className="lp-error"><span>⚠️</span><span>{error}</span></div>
+      )}
 
-        <button
-          className="auth-toggle"
-          onClick={() => {
-            setError("");
-            setNotice("");
-            setNeedsVerify(false);
-            setMode(mode === "login" ? "signup" : "login");
-          }}
-        >
-          {mode === "login" ? t("auth.toSignup") : t("auth.toLogin")}
+      <button className="lp-submit" onClick={submit} disabled={busy}>
+        {busy ? (
+          <span className="spin" />
+        ) : (
+          <>
+            {mode === "signup" ? t("auth.signupBtn") : mode === "forgot" ? "Send reset link" : t("auth.loginBtn")}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </>
+        )}
+      </button>
+
+      {needsVerify && mode === "login" && (
+        <button type="button" className="lp-link" onClick={resend} disabled={busy}>
+          Resend verification email
         </button>
-      </div>
+      )}
 
-      <div className="foot" style={{ marginTop: 24 }}>
-        <b>Deemona Rasoi</b> — powered by Claude
-      </div>
-      <LegalLinks />
-    </div>
+      <p className="lp-consent">
+        By continuing you agree to our{" "}
+        <a href={legalHref("terms")} target="_blank" rel="noreferrer">Terms</a> and{" "}
+        <a href={legalHref("privacy")} target="_blank" rel="noreferrer">Privacy Policy</a>.
+      </p>
+
+      <button
+        type="button"
+        className="lp-switch"
+        onClick={() => {
+          setError("");
+          setNotice("");
+          setNeedsVerify(false);
+          setMode(mode === "login" ? "signup" : "login");
+        }}
+      >
+        {mode === "login" ? (
+          <>New here? <b>Create an account</b></>
+        ) : (
+          <>{t("auth.toLogin")}</>
+        )}
+      </button>
+    </AuthShell>
   );
 }
