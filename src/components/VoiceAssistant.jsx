@@ -38,6 +38,13 @@ function MuteIcon() {
   );
 }
 
+const PROMPTS = [
+  { q: "What can I cook today?", tone: "or", icon: <path d="M3 17h18M5 17a7 7 0 0114 0M12 8V6M10 6h4" /> },
+  { q: "Suggest ingredient swaps", tone: "pu", icon: <path d="M17 3l4 4-4 4M3 11V9a2 2 0 012-2h16M7 21l-4-4 4-4M21 13v2a2 2 0 01-2 2H3" /> },
+  { q: "Help me reduce grocery cost", tone: "pu", icon: <><path d="M3 4h2.5l2 11h10l2-8H7" /><circle cx="9.5" cy="19" r="1.4" /><circle cx="17" cy="19" r="1.4" /></> },
+  { q: "How to make a dish?", tone: "or", icon: <path d="M7 3v8a2 2 0 002 2v8M11 3v8M7 7h4M17 3c-2 2-3 5-3 8h3v10" /> },
+];
+
 export default function VoiceAssistant({ householdId, planId }) {
   const { t, langObj } = useLang();
   const [open, setOpen] = useState(false);
@@ -187,7 +194,10 @@ export default function VoiceAssistant({ householdId, planId }) {
       {open && (
         <div className="va-panel" role="dialog" aria-label="Rasoi assistant">
           <div className="va-head">
-            <div className="va-title">{t("va.title")}</div>
+            <div className="va-titlebox">
+              <div className="va-title">Ask <b>Rasoi</b> ✨</div>
+              <div className="va-sub">Your AI kitchen assistant</div>
+            </div>
             <div className="va-head-actions">
               {TTS && (
                 <button
@@ -210,7 +220,26 @@ export default function VoiceAssistant({ householdId, planId }) {
           </div>
 
           <div className="va-msgs" ref={scrollRef}>
-            {messages.map((m, i) => (
+            {messages.length === 1 && (
+              <div className="va-welcome">
+                <div className="va-intro">
+                  <img src="/assistant/robot.png" alt="" />
+                  <div>{messages[0].content}</div>
+                </div>
+                <div className="va-try"><span>Try asking me…</span></div>
+                <div className="va-prompts">
+                  {PROMPTS.map((p) => (
+                    <button key={p.q} className={"va-prompt " + p.tone} onClick={() => send(p.q)} disabled={thinking}>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{p.icon}</svg>
+                      <span>{p.q}</span>
+                      <i aria-hidden>›</i>
+                    </button>
+                  ))}
+                </div>
+                <img className="va-bowl" src="/assistant/bowl.png" alt="" />
+              </div>
+            )}
+            {messages.length > 1 && messages.map((m, i) => (
               <div key={i} className={"va-msg " + m.role}>
                 {m.content}
               </div>
